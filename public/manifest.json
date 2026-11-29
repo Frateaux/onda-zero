@@ -1,0 +1,43 @@
+{
+  "name": "Onda Zero — Surfa l'impulso",
+  "short_name": "Onda Zero",
+  "description": "Interrompi gli attacchi di fame nervosa in 3 secondi con la casualità controllata. 100% offline e privata.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#F6F3EC",
+  "theme_color": "#5F7D6B",
+  "orientation": "portrait-primary",
+  "lang": "it",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "SOS A Casa",
+      "short_name": "SOS Casa",
+      "description": "Avvia subito un'azione per la casa",
+      "url": "./?ctx=casa&autostart=1",
+      "icons": [{ "src": "./icon.svg", "sizes": "any", "type": "image/svg+xml" }]
+    },
+    {
+      "name": "SOS Lavoro / Fuori",
+      "short_name": "SOS Lavoro",
+      "description": "Avvia subito un'azione discreta per lavoro o fuori",
+      "url": "./?ctx=lavoro&autostart=1",
+      "icons": [{ "src": "./icon.svg", "sizes": "any", "type": "image/svg+xml" }]
+    },
+    {
+      "name": "SOS Sera / Relax",
+      "short_name": "SOS Sera",
+      "description": "Avvia subito un'azione calmante serale",
+      "url": "./?ctx=sera&autostart=1",
+      "icons": [{ "src": "./icon.svg", "sizes": "any", "type": "image/svg+xml" }]
+    }
+  ]
+}
