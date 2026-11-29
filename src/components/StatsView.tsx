@@ -347,6 +347,11 @@ export const StatsView: React.FC<Props> = ({
           })}
         </div>
       </div>
+
+      <p className="print-only print-credits-footer">
+        Generato localmente con <strong>Onda Zero</strong> · Ideato e sviluppato da{' '}
+        <strong>Frateaux</strong> (beniamino.boiano@gmail.com)
+      </p>
     </section>
   );
 };

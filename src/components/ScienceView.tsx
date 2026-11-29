@@ -12,6 +12,7 @@ import {
   Sparkles,
   Waves,
 } from 'lucide-react';
+import { CreditsFooter } from './CreditsFooter';
 
 interface Pillar {
   id: string;
@@ -301,6 +302,8 @@ export const ScienceView: React.FC = () => {
           </ul>
         )}
       </div>
+
+      <CreditsFooter />
     </section>
   );
 };

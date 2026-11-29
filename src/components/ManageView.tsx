@@ -20,6 +20,7 @@ import {
   UserPreferences,
 } from '../types';
 import { validateAndNormalizeState } from '../storage/db';
+import { CreditsFooter } from './CreditsFooter';
 
 interface Props {
   builtinActions: ActionItem[];
@@ -468,6 +469,8 @@ export const ManageView: React.FC<Props> = ({
           )}
         </div>
       </div>
+
+      <CreditsFooter />
     </section>
   );
 };

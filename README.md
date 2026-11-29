@@ -41,3 +41,12 @@ Il progetto include già `.github/workflows/deploy.yml`:
 4. A ogni modifica inviata sul branch `main`, GitHub eseguirà i test, compilerà `dist/` e aggiornerà automaticamente il sito.
 
 Documentazione completa del progetto e catalogo azioni: [onda_zero_documentazione_e_catalogo_azioni.md](./onda_zero_documentazione_e_catalogo_azioni.md).
+
+---
+
+## Autore & Contatti
+
+Ideato e sviluppato da **Frateaux**
+- Email: [beniamino.boiano@gmail.com](mailto:beniamino.boiano@gmail.com)
+- Telefono / WhatsApp: +39 329 315 4460
+
