@@ -19,6 +19,8 @@ import { ActionView } from './components/ActionView';
 import { StatsView } from './components/StatsView';
 import { ManageView } from './components/ManageView';
 import { ScienceView } from './components/ScienceView';
+import { OwnerTelemetryModal } from './components/OwnerTelemetryModal';
+import { recordAnonymousAppOpen } from './utils/telemetry';
 
 type NavTab = 'azione' | 'statistiche' | 'scienza' | 'gestione';
 
@@ -117,11 +119,20 @@ export const App: React.FC = () => {
     suggestContextForDate(new Date())
   );
   const [autoStartSignal, setAutoStartSignal] = useState<number>(0);
+  const [ownerModalFromUrl, setOwnerModalFromUrl] = useState<boolean>(false);
 
   // Caricamento iniziale da IndexedDB + controllo parametri URL (scorciatoie PWA)
   useEffect(() => {
     let mounted = true;
     void requestPersistentStorage();
+
+    const initialParams = new URLSearchParams(window.location.search);
+    const isOwnerQuery = initialParams.get('owner') === '1';
+    if (!isOwnerQuery) {
+      recordAnonymousAppOpen();
+    } else {
+      setOwnerModalFromUrl(true);
+    }
 
     loadAppState().then((loaded) => {
       if (!mounted) return;
@@ -144,6 +155,8 @@ export const App: React.FC = () => {
       if (urlAuto === '1') {
         setAutoStartSignal(Date.now());
         // Pulisce la query string senza ricaricare
+        window.history.replaceState({}, '', window.location.pathname);
+      } else if (params.get('owner') === '1') {
         window.history.replaceState({}, '', window.location.pathname);
       }
     });
@@ -363,6 +376,11 @@ export const App: React.FC = () => {
           <span>Gestione</span>
         </button>
       </nav>
+
+      <OwnerTelemetryModal
+        isOpen={ownerModalFromUrl}
+        onClose={() => setOwnerModalFromUrl(false)}
+      />
     </div>
   );
 };
